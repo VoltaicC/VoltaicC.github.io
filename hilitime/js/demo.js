@@ -115,7 +115,7 @@
     const readAs = el("button", { className: "tzh-link", type: "button" }), action = el("button", { className: "tzh-link", type: "button" });
     const node = el("div", { className: "tzh-popup" }, title, box, notes, el("div", { className: "tzh-foot" }, readAs, action));
     node.setAttribute("role", "dialog");
-    node.setAttribute("aria-label", "Timezone Helper");
+    node.setAttribute("aria-label", "Hilitime");
     node.tabIndex = -1;
     document.body.append(node);
     popup = { node, title, box, notes, readAs, action, source, override: null, anchor: anchor || pointerAnchor(), state: null };
