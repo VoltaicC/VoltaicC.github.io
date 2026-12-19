@@ -19,7 +19,7 @@
     return node;
   }
 
-  // ---- Settings. The app keeps these in TimezoneHelper.ini; the demo keeps them in this browser. ------------------
+  // ---- Settings. The app keeps these in Hilitime.ini; the demo keeps them in this browser. ------------------
 
   const settings = (function () { try { return JSON.parse(localStorage.getItem("tzh-demo")) || {}; } catch (e) { return {}; } })();
   const get = (key, fallback) => settings[key] || fallback;
