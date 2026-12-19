@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>VoltaicC</title>
+  <meta name="description" content="Small tools by VoltaicC.">
+  <style>
+    :root {
+      --bg: #f1f4f8; --surface: #fff; --ink: #1a1f27; --muted: #586273; --line: #d6dce6; --accent: #005fb8;
+      --font: "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root { color-scheme: dark; --bg: #14171c; --surface: #1f2329; --ink: #eceff3; --muted: #a2abba; --line: #333a46; --accent: #76b9ed; }
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.55 var(--font); }
+    main { max-width: 680px; margin: 0 auto; padding: 72px 24px; }
+    h1 { font-size: 2rem; margin: 0 0 4px; letter-spacing: -.01em; }
+    .lead { color: var(--muted); margin: 0 0 40px; }
+    ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; }
+    a.project {
+      display: flex; gap: 16px; align-items: center; padding: 18px 20px; border-radius: 12px; text-decoration: none;
+      background: var(--surface); border: 1px solid var(--line); color: inherit;
+    }
+    a.project:hover, a.project:focus-visible { border-color: var(--accent); }
+    a.project img { width: 40px; height: 40px; flex: none; }
+    a.project b { display: block; color: var(--accent); }
+    a.project span { color: var(--muted); font-size: .95rem; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>VoltaicC</h1>
+    <p class="lead">Small tools I make.</p>
+    <ul>
+      <li>
+        <a class="project" href="timezone-helper/">
+          <img src="timezone-helper/img/icon.svg" alt="">
+          <div><b>Timezone Helper</b><span>Highlight a time in any Windows app and read it in your own timezone. Try it in the browser.</span></div>
+        </a>
+      </li>
+    </ul>
+  </main>
+</body>
+</html>

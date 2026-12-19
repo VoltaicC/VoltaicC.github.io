@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Timezone Helper</title>
+  <meta name="description" content="Highlight a time in any Windows app, press a hotkey, and read it in your own timezone.">
+  <link rel="icon" href="img/icon.svg">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="top wrap">
+    <a class="brand" href="./">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#0078d4"/><path d="M16 17V7M16 16l7 4" stroke="#fff" stroke-width="3" stroke-linecap="round" fill="none"/></svg>
+      Timezone Helper
+    </a>
+    <nav>
+      <a href="#how">How it reads times</a>
+      <a class="button small outline" href="try.html">Examples</a>
+      <a class="button small" href="#download">Download</a>
+    </nav>
+  </header>
+
+  <main>
+    <div class="hero wrap">
+      <div>
+        <p class="eyebrow">Free for Windows 10 and 11</p>
+        <h1>Highlight a time. Read it in your own timezone.</h1>
+        <p class="lede">Timezone Helper sits by the Windows clock. Highlight text in any app and press a hotkey. It finds every time in the text and rewrites it for <span data-zone-name>your timezone</span>.</p>
+        <div class="cta">
+          <a class="button" href="#download">Download for Windows</a>
+          <a class="button outline" href="try.html">Try the examples</a>
+        </div>
+        <p class="fine">One 97 KB file. No installer, no account, and your text never leaves your PC.</p>
+      </div>
+
+      <div class="stage">
+        <p class="stage-hint"><b>Try it here.</b> Highlight any part of this message, then choose Convert.</p>
+        <div class="window mail">
+          <div class="mail-strip chrome">Mail<span>Search</span></div>
+          <div class="mail-actions chrome"><span>Reply</span><span>Reply all</span><span>Forward</span></div>
+          <h3 class="mail-subject chrome">Launch week schedule</h3>
+          <div class="mail-from chrome">
+            <span class="avatar">A</span>
+            <div><b>Amanda</b><span>To: Product team</span></div>
+            <time>Mon 9:12 AM</time>
+          </div>
+          <div class="message" id="hero-mail">
+            <p>Hi team, here's launch week:</p>
+            <p>Kickoff call: Thursday 9am PST<br>Design review: Friday 14:30 GMT<br>Handover with Bangalore: Monday 4:30pm IST</p>
+            <p>If Thursday is too early, I can do 4pm Central instead.</p>
+          </div>
+        </div>
+        <div class="stage-foot"><button class="button small" type="button" data-convert-target="#hero-mail">Highlight and convert</button></div>
+      </div>
+    </div>
+
+    <section id="how">
+      <div class="wrap">
+        <h2>It reads times the way people write them</h2>
+        <p class="intro">The middle column is worked out live for <button class="zone-pick" type="button" data-zone-picker>your timezone</button>. Choose it to see another.</p>
+        <div class="pairs">
+          <div class="pair head"><p>They wrote</p><p>You see</p><p>What it noticed</p></div>
+          <div class="pair"><p>Friday 10pm PST</p><p data-convert="Friday 10pm PST"></p><p>Says so when it lands on a different day for you.</p></div>
+          <div class="pair"><p>1400-1530Z</p><p data-convert="1400-1530Z"></p><p>Military and 24-hour times, and ranges.</p></div>
+          <div class="pair"><p>half past 7 in the evening CET</p><p data-convert="half past 7 in the evening CET"></p><p>Times written out in words.</p></div>
+          <div class="pair"><p>9 or 10am Pacific</p><p data-convert="9 or 10am Pacific"></p><p>One timezone covering several times.</p></div>
+          <div class="pair"><p>Tue 10:00 AM-11:00 AM (UTC-06:00) Central Time (US &amp; Canada)</p><p data-convert="Tue 10:00 AM-11:00 AM (UTC-06:00) Central Time (US &amp; Canada)"></p><p>The long zone names in meeting invites.</p></div>
+          <div class="pair"><p>Order 5 units at $2.50, 12 pt font</p><p data-convert="Order 5 units at $2.50, 12 pt font"></p><p>Leaves prices, sizes and other numbers alone.</p></div>
+        </div>
+        <div class="try-next">
+          <p><b>See it on real messages</b>A calendar invite, a team chat, a boarding pass, a service desk ticket, and a box for your own text.</p>
+          <a class="button big" href="try.html">Try the examples</a>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap facts">
+        <div>
+          <h3>Works in any app</h3>
+          <p>Mail, chat, spreadsheets, PDFs, web pages. If you can highlight it, Timezone Helper can read it.</p>
+        </div>
+        <div>
+          <h3>Your text stays on your PC</h3>
+          <p>Everything is read on your own computer. The only thing the app ever fetches is a daily check for a new version, and you can turn that off.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="download">
+      <div class="wrap get">
+        <div>
+          <h2>Get Timezone Helper</h2>
+          <p class="intro">Version 1.2.0 for Windows 10 and 11. Extract the zip, double-click TimezoneHelper.exe, and look for the clock icon near the Windows clock.</p>
+          <div class="cta">
+            <a class="button" href="#download" data-soon="The download goes live when the site launches.">Download for Windows</a>
+            <span class="fine">97 KB, free for personal use</span>
+          </div>
+        </div>
+        <div class="get-notes">
+          <p><b>Windows may warn about an unknown publisher.</b> The app isn't signed yet. Choose More info, then Run anyway.</p>
+          <p><b>If it saves you a timezone headache,</b> you can <a href="#download" data-soon="Donations open when the site launches.">chip in to support it</a>. It stays free either way.</p>
+          <p><b>Using it at work?</b> Business licenses with company-wide setup are on the way.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">This site uses no cookies and no trackers. The demo runs entirely in your browser, and nothing you highlight is sent anywhere.</div>
+  </footer>
+
+  <script src="js/windows-zones.js"></script>
+  <script src="js/timeparser.js"></script>
+  <script src="js/demo.js"></script>
+</body>
+</html>

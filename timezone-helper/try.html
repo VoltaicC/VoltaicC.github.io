@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Timezone Helper examples</title>
+  <meta name="description" content="Try Timezone Helper on meeting invites, chats, boarding passes and your own text, right in the browser.">
+  <link rel="icon" href="img/icon.svg">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="top wrap">
+    <a class="brand" href="./">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#0078d4"/><path d="M16 17V7M16 16l7 4" stroke="#fff" stroke-width="3" stroke-linecap="round" fill="none"/></svg>
+      Timezone Helper
+    </a>
+    <nav>
+      <a href="./#how">How it reads times</a>
+      <a class="button small outline" href="try.html" aria-current="page">Examples</a>
+      <a class="button small" href="./#download">Download</a>
+    </nav>
+  </header>
+
+  <main>
+    <div class="page-head wrap">
+      <h1>Try it on real messages</h1>
+      <p class="intro">Highlight the text in any sample below, then choose Convert. Times come out in <button class="zone-pick" type="button" data-zone-picker>your timezone</button>.</p>
+    </div>
+
+    <div class="samples wrap">
+
+      <!-- Calendar -->
+      <div class="sample">
+        <div class="window cal">
+          <div class="cal-top chrome"><span>&lsaquo;&rsaquo;</span><b data-date="friday monthyear">December 2026</b><i>Day</i></div>
+          <div class="cal-days chrome">
+            <span></span>
+            <span>Mon<b data-date="friday-4 day">21</b></span>
+            <span>Tue<b data-date="friday-3 day">22</b></span>
+            <span>Wed<b data-date="friday-2 day">23</b></span>
+            <span>Thu<b data-date="friday-1 day">24</b></span>
+            <span class="on">Fri<b data-date="friday day">25</b></span>
+          </div>
+          <div class="cal-day">
+            <div class="cal-hours chrome"><span>9 AM</span><span>10 AM</span><span>11 AM</span><span>12 PM</span><span>1 PM</span></div>
+            <div class="cal-event" id="s-invite">
+              <p><b>Quarterly planning</b></p>
+              <p>When: <span data-date="friday long">Friday</span> 10:00 AM-11:30 AM (UTC-06:00) Central Time (US &amp; Canada)</p>
+              <p>Where: Video call</p>
+            </div>
+          </div>
+        </div>
+        <p class="sample-note">The long zone names in meeting invites.</p>
+        <button class="button small outline" type="button" data-convert-target="#s-invite">Highlight and convert</button>
+      </div>
+
+      <!-- Team chat -->
+      <div class="sample">
+        <div class="window chat">
+          <div class="chat-top chrome"><span class="avatar">A</span><b>Amanda</b><span class="chat-tabs"><b>Chat</b><span>Files</span></span></div>
+          <div class="chat-body" id="s-chat">
+            <div class="msg"><span class="avatar chrome">A</span><div><span class="msg-meta chrome">Amanda 9:12 AM</span><p>Standup moves to 9:30am PT / 12:30pm ET starting Monday</p></div></div>
+            <div class="msg mine"><div><span class="msg-meta chrome">Bob 9:14 AM</span><p>ok. can we push the retro to 16:00 CET on Thursday?</p></div></div>
+            <div class="msg"><span class="avatar chrome">A</span><div><span class="msg-meta chrome">Amanda 9:15 AM</span><p>works, I'll be on from 7 pacific</p></div></div>
+          </div>
+          <div class="chat-compose chrome">Type a message</div>
+        </div>
+        <p class="sample-note">Several timezones in one thread.</p>
+        <button class="button small outline" type="button" data-convert-target="#s-chat">Highlight and convert</button>
+      </div>
+
+      <!-- Service desk ticket -->
+      <div class="sample">
+        <div class="window incident">
+          <div class="inc-top chrome"><div><b>Incident</b><span>INC0010482</span></div><span>Update</span><span>Resolve</span></div>
+          <div class="inc-fields chrome">
+            <i>Number</i><span>INC0010482</span>
+            <i>State</i><span>In Progress</span>
+            <i>Priority</i><span>2 - High</span>
+            <i>Assigned to</i><span>Amanda</span>
+            <i>Short description</i><span>Checkout page times out for EU customers</span>
+          </div>
+          <div class="inc-note">
+            <p class="inc-note-head chrome"><b>Amanda</b><span>Work notes &middot; <span data-date="today iso">2026-12-19</span> 09:14:03</span></p>
+            <div class="message" id="s-sla">
+              <p>Priority 2. Respond by midnight Friday UTC.</p>
+              <p>Office hours Mon-Fri 9am-5pm London time.</p>
+            </div>
+          </div>
+        </div>
+        <p class="sample-note">Is midnight Friday the start or the end of Friday?</p>
+        <button class="button small outline" type="button" data-convert-target="#s-sla">Highlight and convert</button>
+      </div>
+
+      <!-- Boarding pass -->
+      <div class="sample">
+        <div class="window pass">
+          <div class="pass-head chrome"><span>BOARDING PASS</span><span>ECONOMY</span></div>
+          <div class="pass-route">
+            <div><b>LHR</b><span>London</span></div>
+            <i class="chrome">&#9992;</i>
+            <div><b>HND</b><span>Tokyo</span></div>
+          </div>
+          <div class="pass-times" id="s-flight">
+            <p><i>DEPART</i> Tuesday 18:35 GMT</p>
+            <p><i>ARRIVE</i> Wednesday 17:20 JST</p>
+          </div>
+          <div class="pass-facts chrome">
+            <div><i>Passenger</i>BOB</div>
+            <div><i>Flight</i>TZ 207</div>
+            <div><i>Gate</i>B22</div>
+            <div><i>Seat</i>34A</div>
+          </div>
+          <div class="pass-stub chrome"><div class="barcode"></div><span>TZ 207 / 34A</span></div>
+        </div>
+        <p class="sample-note">24-hour times that cross into another day.</p>
+        <button class="button small outline" type="button" data-convert-target="#s-flight">Highlight and convert</button>
+      </div>
+
+      <!-- PDF -->
+      <div class="sample">
+        <div class="window pdf">
+          <div class="pdf-bar chrome"><b>summit-agenda.pdf</b><span>1 / 2</span><span>100%</span></div>
+          <div class="pdf-desk">
+            <div class="pdf-page">
+              <h3>Partner Summit</h3>
+              <p>Thursday agenda</p>
+              <div class="pdf-list" id="s-agenda">
+                <p><i>Doors open</i> 08:30 CET</p>
+                <p><i>Keynote</i> 9:15am CET</p>
+                <p><i>Lunch</i> noon CET</p>
+                <p><i>Workshops</i> 13:00-15:30 CET</p>
+                <p><i>Closing</i> half past 4 in the afternoon CET</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <p class="sample-note">An agenda in a PDF, with noon and times in words.</p>
+        <button class="button small outline" type="button" data-convert-target="#s-agenda">Highlight and convert</button>
+      </div>
+
+      <!-- Email -->
+      <div class="sample">
+        <div class="window mail">
+          <div class="mail-strip chrome">Mail<span>Search</span></div>
+          <div class="mail-actions chrome"><span>Reply</span><span>Reply all</span><span>Forward</span></div>
+          <h3 class="mail-subject chrome">Sunday call with the Tel Aviv office</h3>
+          <div class="mail-from chrome">
+            <span class="avatar">B</span>
+            <div><b>Bob</b><span>To: You</span></div>
+            <time>Thu 4:41 PM</time>
+          </div>
+          <div class="message" id="s-ist">
+            <p>Can you join the Tel Aviv office for a call at 9am IST on Sunday?</p>
+          </div>
+        </div>
+        <p class="sample-note">IST could be India or Israel. It says which it picked.</p>
+        <button class="button small outline" type="button" data-convert-target="#s-ist">Highlight and convert</button>
+      </div>
+
+      <!-- Text messages -->
+      <div class="sample">
+        <div class="window sms">
+          <div class="sms-top chrome"><span class="avatar">B</span><b>Bob</b></div>
+          <div class="sms-body">
+            <p class="bubble" id="s-none">Lunch Thursday at 12:30pm? I'm free until 2pm.</p>
+            <p class="bubble mine">Sure! Where?</p>
+            <p class="sms-meta chrome">Delivered</p>
+          </div>
+        </div>
+        <p class="sample-note">No timezone given. Pick the sender's under Read as.</p>
+        <button class="button small outline" type="button" data-convert-target="#s-none">Highlight and convert</button>
+      </div>
+
+      <!-- Code editor -->
+      <div class="sample">
+        <div class="window code">
+          <div class="code-tabs chrome"><span class="on">deploy.log<i>&times;</i></span><span>release.yml</span></div>
+          <div class="code-lines" id="s-log">
+            <div class="code-line"><i class="chrome">1</i><span><span class="c-time"><span data-date="tomorrow iso">2026-12-20</span>T14:52:07Z</span> <span class="c-info">INFO</span> build <span class="c-num">4812</span> ok</span></div>
+            <div class="code-line"><i class="chrome">2</i><span><span class="c-time"><span data-date="tomorrow iso">2026-12-20</span>T14:58:41Z</span> <span class="c-info">INFO</span> checks passed</span></div>
+            <div class="code-line"><i class="chrome">3</i><span><span class="c-time"><span data-date="tomorrow iso">2026-12-20</span>T15:00:00Z</span> <span class="c-info">INFO</span> deploy finished</span></div>
+            <div class="code-line"><i class="chrome">4</i><span><span class="c-time"><span data-date="tomorrow iso">2026-12-20</span>T22:30:00+05:30</span> <span class="c-warn">WARN</span> next run</span></div>
+          </div>
+          <div class="code-status chrome"><span>main</span><span>Ln 4, Col 1</span><span>UTF-8</span><span>Log</span></div>
+        </div>
+        <p class="sample-note">Timestamps written for machines.</p>
+        <button class="button small outline" type="button" data-convert-target="#s-log">Highlight and convert</button>
+      </div>
+
+      <!-- Spreadsheet -->
+      <div class="sample">
+        <div class="window sheet">
+          <div class="sheet-top chrome"><b>Order form</b><span>File</span><span>Home</span><span>Insert</span></div>
+          <div class="sheet-fx chrome"><span>B2</span><i>fx</i><span>5</span></div>
+          <table>
+            <colgroup><col style="width: 26px"><col style="width: 27%"><col style="width: 14%"><col style="width: 21%"><col></colgroup>
+            <thead class="chrome"><tr><th></th><th>A</th><th>B</th><th>C</th><th>D</th></tr></thead>
+            <tbody id="s-not">
+              <tr><th class="chrome">1</th><td>Item</td><td>Qty</td><td>Price</td><td>Notes</td></tr>
+              <tr><th class="chrome">2</th><td>Posters</td><td class="n">5</td><td class="n">$2.50</td><td>12 pt type</td></tr>
+              <tr><th class="chrome">3</th><td>Phone</td><td colspan="3">555-1234</td></tr>
+              <tr><th class="chrome">4</th><td>Ships</td><td colspan="3">2027</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="sample-note">Nothing here is a time, and it knows.</p>
+        <button class="button small outline" type="button" data-convert-target="#s-not">Highlight and convert</button>
+      </div>
+
+    </div>
+
+    <section class="stump">
+      <div class="wrap">
+        <h2>Stump it</h2>
+        <p class="intro">Paste a message of your own, or type one. It converts as you type.</p>
+        <textarea id="stump" rows="4" data-live-output="#stump-result" aria-label="Your own text">Can everyone do Thursday 3pm CET? If not, Friday 9am PT works too.</textarea>
+        <div class="live" id="stump-result" aria-live="polite"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">This site uses no cookies and no trackers. The demo runs entirely in your browser, and nothing you type or highlight is sent anywhere.</div>
+  </footer>
+
+  <script src="js/windows-zones.js"></script>
+  <script src="js/timeparser.js"></script>
+  <script src="js/demo.js"></script>
+</body>
+</html>
